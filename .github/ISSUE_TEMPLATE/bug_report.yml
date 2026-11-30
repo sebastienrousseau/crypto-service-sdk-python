@@ -22,7 +22,7 @@ body:
     id: server_version
     attributes:
       label: crypto-server version (GET /)
-      placeholder: "0.0.40"
+      placeholder: "0.0.41"
     validations:
       required: true
   - type: input
