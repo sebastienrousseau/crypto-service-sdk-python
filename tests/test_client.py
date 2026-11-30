@@ -281,7 +281,7 @@ async def test_raw_request_json_rejects_deeply_nested_body(make_client: Callable
     handler, _ = scripted(httpx.Response(200, content=nested), httpx.Response(200, content=b"bad"))
     client = make_client(handler)
     response = await call(client.request("GET", "/v2/algorithms"))
-    previous = threading.stack_size(524_288)
+    previous = threading.stack_size(4_194_304)
     try:
         with (
             ThreadPoolExecutor(max_workers=1) as pool,
