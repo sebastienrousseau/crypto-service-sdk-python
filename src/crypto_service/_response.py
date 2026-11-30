@@ -25,4 +25,7 @@ class Response:
 
     def json(self) -> Any:
         """The body parsed as JSON; raises ``ValueError`` when it is not JSON."""
-        return json.loads(self.content)
+        try:
+            return json.loads(self.content)
+        except RecursionError as exc:
+            raise ValueError("not valid JSON") from exc

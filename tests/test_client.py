@@ -5,7 +5,9 @@
 from __future__ import annotations
 
 import re
+import threading
 from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import httpx
@@ -272,6 +274,26 @@ async def test_raw_request_with_json_body(make_client: Callable[..., Any]) -> No
     assert response.json() == {"data": 1}
     assert seen[0].content == b'{"a":1}'
     assert seen[0].headers["content-type"] == "application/json"
+
+
+async def test_raw_request_json_rejects_deeply_nested_body(make_client: Callable[..., Any]) -> None:
+    nested = b"[" * 100_000 + b"]" * 100_000
+    handler, _ = scripted(httpx.Response(200, content=nested), httpx.Response(200, content=b"bad"))
+    client = make_client(handler)
+    response = await call(client.request("GET", "/v2/algorithms"))
+    previous = threading.stack_size(524_288)
+    try:
+        with (
+            ThreadPoolExecutor(max_workers=1) as pool,
+            pytest.raises(ValueError, match="not valid JSON") as caught,
+        ):
+            pool.submit(response.json).result()
+    finally:
+        threading.stack_size(previous)
+    assert isinstance(caught.value.__cause__, RecursionError)
+    bad = await call(client.request("GET", "/v2/algorithms"))
+    with pytest.raises(ValueError, match="Expecting value"):
+        bad.json()
 
 
 async def test_base_url_path_prefix(make_client: Callable[..., Any], kind: str) -> None:

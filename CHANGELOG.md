@@ -40,6 +40,8 @@ advance in `0.0.1` steps in lockstep with the Crypto Service suite.
 - `from_hex()` now accepts only even-length `[0-9a-fA-F]` pairs (either
   case) and rejects whitespace, odd lengths, and non-hex characters with
   a `ValueError` that does not repeat the input.
+- `Response.json()` catches `RecursionError` on deeply nested bodies and
+  raises `ValueError`, matching its contract and `_core.decode_success`.
 - `request()` refuses a path with a scheme or a host
   (`https://other.test/x`, `//other.test/x`): an absolute URL was sent
   as given, with the client's credentials, to that other origin.
