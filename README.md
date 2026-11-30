@@ -211,9 +211,10 @@ The benchmarks use the four scenario names every Crypto Service SDK
 shares: `encode_request`, `decode_response` and `decode_problem` measure
 the client's own work with no network, and `round_trip_hash` is a
 loopback round trip to a server (only when `CRYPTO_SERVICE_URL` is set).
-They run with pytest-benchmark (`make bench`). No figures are published
-yet: [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) describes the method,
-and will hold results with the hardware they ran on.
+They run with pytest-benchmark (`make bench`).
+[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) describes the method and
+records the baseline figures alongside the hardware, Python version and
+server commit they ran on.
 
 ---
 

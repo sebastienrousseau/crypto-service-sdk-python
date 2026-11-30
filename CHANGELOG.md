@@ -21,6 +21,8 @@ advance in `0.0.1` steps in lockstep with the Crypto Service suite.
 - `scripts/sbom.sh`, a reproducible release SBOM (from `uv.lock`, no
   pip, no local paths); CI checks two runs give the same bytes.
 - The README demo, `.github/demo.gif`, rendered with `make demo`.
+- Baseline client-side and loopback benchmark figures in
+  `docs/BENCHMARKS.md`, measured against `crypto-server` `0.0.41`.
 
 ### Changed
 
