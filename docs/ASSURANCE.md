@@ -153,6 +153,3 @@ These are accepted, and documented for users:
 - A malicious server can make the blocking client wait longer than its
   timeout and deadline by trickling bytes, and can send a body large
   enough to exhaust memory.
-- The release build job runs the test gate with `id-token: write`, so a
-  compromised locked development dependency could request a provenance
-  attestation; see the security review.

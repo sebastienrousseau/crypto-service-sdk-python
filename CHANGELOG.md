@@ -45,6 +45,10 @@ advance in `0.0.1` steps in lockstep with the Crypto Service suite.
 - `.github/dependabot.yml` omits the nonexistent custom labels so
   Dependabot creates and applies its default `dependencies` and
   ecosystem labels.
+- `.github/workflows/release.yml` runs build provenance attestation in a
+  dedicated `attest` job that downloads the release assets and runs
+  nothing else, dropping `id-token: write` and `attestations: write`
+  from `build`.
 - `request()` refuses a path with a scheme or a host
   (`https://other.test/x`, `//other.test/x`): an absolute URL was sent
   as given, with the client's credentials, to that other origin.
