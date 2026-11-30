@@ -42,6 +42,9 @@ advance in `0.0.1` steps in lockstep with the Crypto Service suite.
   a `ValueError` that does not repeat the input.
 - `Response.json()` catches `RecursionError` on deeply nested bodies and
   raises `ValueError`, matching its contract and `_core.decode_success`.
+- `.github/dependabot.yml` omits the nonexistent custom labels so
+  Dependabot creates and applies its default `dependencies` and
+  ecosystem labels.
 - `request()` refuses a path with a scheme or a host
   (`https://other.test/x`, `//other.test/x`): an absolute URL was sent
   as given, with the client's credentials, to that other origin.
