@@ -3,9 +3,9 @@
 
 # Benchmarks
 
-No figures are published yet. This page describes the scenarios and the
-method; results will be generated into it with the hardware, Python
-version and server commit they were measured on.
+Client-side serialization, response decoding, RFC 9457 problem parsing,
+and loopback round-trip latency measured with `pytest-benchmark`
+(`make bench`).
 
 ## Scenarios
 
@@ -20,6 +20,22 @@ The same names in every Crypto Service SDK:
 
 The recorded responses are in `benchmarks/responses/`, captured from
 crypto-server at the commit in `ci/server.ref`.
+
+## Results
+
+Measured on 2026-11-30 with `make bench`:
+
+- **Hardware**: Apple A18 Pro (6 cores, arm64, 8 GiB RAM)
+- **OS**: macOS 27.2.1 (Darwin 27.2.0)
+- **Python**: CPython 3.14.10 (`pytest-benchmark` 5.3.1)
+- **Server**: `crypto-server` `0.0.41` at `a80399ea43a0f526e23bfb451e679a3ad45586d6` (Node.js v26.13.1, loopback HTTP/1.1)
+
+| Scenario | Min (µs) | Median (µs) | Mean (µs) | Max (µs) | Rounds |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `encode_request` | 1.00 | 1.29 | 1.29 | 41.46 | 88,238 |
+| `decode_response` | 0.87 | 1.08 | 1.11 | 21.54 | 59,552 |
+| `decode_problem` | 2.17 | 2.46 | 2.55 | 22.12 | 54,175 |
+| `round_trip_hash` | 389.46 | 585.44 | 667.48 | 2,609.13 | 20 |
 
 ## Method
 

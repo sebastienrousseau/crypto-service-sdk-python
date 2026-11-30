@@ -7,7 +7,9 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the Crypto Service suite.
 
-## [0.0.41] - Unreleased
+## [0.0.41] - 2026-11-30
+
+In lockstep with crypto-service 0.0.41.
 
 ### Added
 
@@ -21,6 +23,8 @@ advance in `0.0.1` steps in lockstep with the Crypto Service suite.
 - `scripts/sbom.sh`, a reproducible release SBOM (from `uv.lock`, no
   pip, no local paths); CI checks two runs give the same bytes.
 - The README demo, `.github/demo.gif`, rendered with `make demo`.
+- Baseline client-side and loopback benchmark figures in
+  `docs/BENCHMARKS.md`, measured against `crypto-server` `0.0.41`.
 
 ### Changed
 
@@ -34,9 +38,24 @@ advance in `0.0.1` steps in lockstep with the Crypto Service suite.
   `traceparent` a W3C Trace Context value; `request()` checks its
   method (an RFC 9110 token), its path and its extra headers. Each
   raises `ValueError` without repeating the value.
+- Target `crypto-server` `0.0.41` (`ci/server.ref` at
+  `a80399ea43a0f526e23bfb451e679a3ad45586d6`) and update locked
+  development and workflow dependencies.
 
 ### Fixed
 
+- `from_hex()` now accepts only even-length `[0-9a-fA-F]` pairs (either
+  case) and rejects whitespace, odd lengths, and non-hex characters with
+  a `ValueError` that does not repeat the input.
+- `Response.json()` catches `RecursionError` on deeply nested bodies and
+  raises `ValueError`, matching its contract and `_core.decode_success`.
+- `.github/dependabot.yml` omits the nonexistent custom labels so
+  Dependabot creates and applies its default `dependencies` and
+  ecosystem labels.
+- `.github/workflows/release.yml` runs build provenance attestation in a
+  dedicated `attest` job that downloads the release assets and runs
+  nothing else, dropping `id-token: write` and `attestations: write`
+  from `build`.
 - `request()` refuses a path with a scheme or a host
   (`https://other.test/x`, `//other.test/x`): an absolute URL was sent
   as given, with the client's credentials, to that other origin.

@@ -15,6 +15,9 @@ from __future__ import annotations
 
 import base64
 import binascii
+import re
+
+_HEX = re.compile(r"(?:[0-9a-fA-F]{2})*")
 
 Hex = str | bytes
 """A hex field: ``bytes`` are hex-encoded, a ``str`` is sent as it is."""
@@ -34,7 +37,9 @@ def to_base64(value: Base64) -> str:
 
 
 def from_hex(value: str) -> bytes:
-    """Decode an API hex string; raises ``ValueError`` when it is not hex."""
+    """Decode a hex string (either case, no whitespace); raises ``ValueError`` if invalid."""
+    if _HEX.fullmatch(value) is None:
+        raise ValueError("not even-length hexadecimal")
     return bytes.fromhex(value)
 
 

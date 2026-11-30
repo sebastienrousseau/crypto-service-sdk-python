@@ -23,12 +23,12 @@ fresh() {
   rm -rf "$scratch/repo"
   mkdir -p "$scratch/repo/scripts" "$scratch/repo/docs/releases" \
     "$scratch/repo/.github/ISSUE_TEMPLATE"
-  cp pyproject.toml uv.lock CITATION.cff CHANGELOG.md README.md SECURITY.md \
+  cp pyproject.toml uv.lock CITATION.cff README.md SECURITY.md \
     SUPPORT.md "$scratch/repo/"
   cp .github/ISSUE_TEMPLATE/bug_report.yml "$scratch/repo/.github/ISSUE_TEMPLATE/"
   cp scripts/verify-release-versions "$scratch/repo/scripts/"
   cp "docs/releases/$version.md" "$scratch/repo/docs/releases/"
-  sed -i "s/^## \[$version\] - .*$/## [$version] - $1/" "$scratch/repo/CHANGELOG.md"
+  sed "s/^## \[$version\] - .*$/## [$version] - $1/" CHANGELOG.md > "$scratch/repo/CHANGELOG.md"
   grep -qx "## \[$version\] - $1" "$scratch/repo/CHANGELOG.md"
 }
 

@@ -2,8 +2,10 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 #
 # Weekly updates of the locked Python dependencies (uv.lock) and the
-# pinned workflow actions. Dependabot PRs target the active
-# feat/v<next-version> branch, never main (AGENTS.md).
+# pinned workflow actions. Leave `labels` unset so Dependabot creates
+# and applies its default `dependencies` and ecosystem labels itself.
+# Fold Dependabot PRs into the active feat/v<next-version> branch,
+# never directly into main (AGENTS.md).
 version: 2
 updates:
   - package-ecosystem: "uv"
@@ -11,9 +13,6 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-    labels:
-      - "dependencies"
-      - "automated"
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -27,9 +26,6 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-    labels:
-      - "ci/cd"
-      - "automated"
     commit-message:
       prefix: "ci"
     groups:

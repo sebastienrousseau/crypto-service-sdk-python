@@ -8,8 +8,6 @@ rule ([ADR 0001](adr/0001-thin-client-over-the-server.md)).
 
 ## Next
 
-- Publish benchmark results in [BENCHMARKS.md](BENCHMARKS.md) with the
-  hardware they ran on.
 - Track each crypto-server release: re-vendor the kit, move
   `ci/server.ref` to the release tag.
 

@@ -56,7 +56,7 @@ the conformance kit (vendored, checksummed), and the project homepage.
 | 3 | Low | Input validation was a denylist | Fixed |
 | 4 | Low | The blocking client's timeout and deadline are not wall-clock limits | Documented, accepted |
 | 5 | Low | httpx reads proxy and CA-root variables; the docs said the library reads none | Documented, accepted |
-| 6 | Low | The release build job holds `id-token: write` while it runs the test gate | Accepted, follow-up |
+| 6 | Low | The release build job held `id-token: write` while it ran the test gate | Fixed |
 | 7 | Low | The release SBOM was not reproducible | Fixed |
 | 8 | Low | Dependabot's uv updates failed | Fixed |
 | 9 | Info | Response bodies are read without a size limit | Accepted |
@@ -144,18 +144,18 @@ Disposition: the README and SECURITY.md state it. The behaviour stays:
 the process environment belongs to the operator, and corporate proxies
 and private CAs depend on it.
 
-### 6. The release build job holds `id-token: write` while it runs the test gate (Low, accepted)
+### 6. The release build job held `id-token: write` while it ran the test gate (Low, fixed)
 
-The `build` job of `release.yml` runs `make check` (the development
+The `build` job of `release.yml` ran `make check` (the development
 tools and the test suite) and `make build` with `id-token: write` and
-`attestations: write`, which it needs for the provenance step. A
-compromised development dependency could use the job's OIDC token to
-attest a file of its choosing as built by this workflow.
+`attestations: write`, which it needed for the provenance step. A
+compromised development dependency could have used the job's OIDC token
+to attest a file of its choosing as built by this workflow.
 
-Disposition: accepted for 0.0.41, because every development dependency
-is locked with hashes and audited, and the release path cannot be
-exercised before a release. Follow-up: move the attestation into its own
-job that downloads the built files and runs nothing else.
+Fix: `release.yml` moves `actions/attest-build-provenance` into its own
+`attest` job that downloads the `release` artifact and runs nothing
+else, and drops `id-token: write` and `attestations: write` from
+`build`.
 
 ### 7. The release SBOM was not reproducible (Low, fixed)
 
