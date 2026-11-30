@@ -32,10 +32,10 @@ Measured on 2026-11-30 with `make bench`:
 
 | Scenario | Min (µs) | Median (µs) | Mean (µs) | Max (µs) | Rounds |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `encode_request` | 2.00 | 2.46 | 2.58 | 51.46 | 48,291 |
-| `decode_response` | 1.87 | 2.13 | 2.27 | 104.87 | 40,956 |
-| `decode_problem` | 4.54 | 5.04 | 5.44 | 263.75 | 29,925 |
-| `round_trip_hash` | 793.79 | 1,263.00 | 1,510.59 | 4,542.46 | 20 |
+| `encode_request` | 1.00 | 1.29 | 1.29 | 41.46 | 88,238 |
+| `decode_response` | 0.87 | 1.08 | 1.11 | 21.54 | 59,552 |
+| `decode_problem` | 2.17 | 2.46 | 2.55 | 22.12 | 54,175 |
+| `round_trip_hash` | 389.46 | 585.44 | 667.48 | 2,609.13 | 20 |
 
 ## Method
 
