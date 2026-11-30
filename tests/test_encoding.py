@@ -19,13 +19,18 @@ def test_strings_pass_through() -> None:
 def test_known_values() -> None:
     assert to_hex(b"\x00\xff") == "00ff"
     assert to_base64(b"\xff") == "/w=="
+    assert from_hex("") == b""
+    assert from_hex("00ff") == b"\x00\xff"
     assert from_hex("00FF") == b"\x00\xff"
     assert from_base64("/w==") == b"\xff"
 
 
 def test_invalid_input_raises_value_error() -> None:
-    with pytest.raises(ValueError, match="hexadecimal"):
-        from_hex("zz")
+    for bad in ("zz", "00 ff", " 0a\n", "0a\n", "0a\t", "0", "deadbeef café"):
+        with pytest.raises(ValueError, match="hexadecimal") as caught:
+            from_hex(bad)
+        assert "deadbeef" not in str(caught.value)
+        assert "café" not in str(caught.value)
     with pytest.raises(ValueError, match="base64"):
         from_base64("!!")
 
