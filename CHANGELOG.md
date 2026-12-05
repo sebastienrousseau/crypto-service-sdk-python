@@ -16,7 +16,7 @@ behaviour are unchanged.
 ### Changed
 
 - Target `crypto-server` `0.0.42` (`ci/server.ref` at
-  `eaa8100f0afc73fb1475401c59dc3b266a540653`); the vendored
+  `f70ed91754298cc948183ed51825e0f5de62d404`); the vendored
   `conformance/` kit is byte-identical to that commit's.
 - Update the locked development dependency `hypothesis` (6.170.18 to
   6.170.22) and the `github/codeql-action` workflow pins (4.39.4 to
