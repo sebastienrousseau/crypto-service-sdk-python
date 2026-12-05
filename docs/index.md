@@ -30,5 +30,6 @@ asyncio.run(main())
   attestations and a bit-for-bit rebuild.
 - [Comparison](COMPARISON.md), [Benchmarks](BENCHMARKS.md),
   [Policies](POLICIES.md), [Roadmap](ROADMAP.md).
-- [Release 0.0.41 (unreleased)](releases/0.0.41.md),
+- [Release 0.0.42](releases/0.0.42.md),
+  [release 0.0.41](releases/0.0.41.md),
   [release 0.0.40](releases/0.0.40.md).
