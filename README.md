@@ -63,7 +63,7 @@
 ### As a Python library
 
 ```sh
-pip install crypto-service-sdk-python==0.0.41
+pip install crypto-service-sdk-python==0.0.42
 python -c 'import crypto_service; print(crypto_service.USER_AGENT)'
 ```
 

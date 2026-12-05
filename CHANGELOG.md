@@ -7,6 +7,21 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the Crypto Service suite.
 
+## [0.0.42] - 2026-12-05
+
+In lockstep with crypto-service 0.0.42. The OpenAPI contract and the
+conformance kit are unchanged since 0.0.41, so the client API and its
+behaviour are unchanged.
+
+### Changed
+
+- Target `crypto-server` `0.0.42` (`ci/server.ref` at
+  `f70ed91754298cc948183ed51825e0f5de62d404`); the vendored
+  `conformance/` kit is byte-identical to that commit's.
+- Update the locked development dependency `hypothesis` (6.170.18 to
+  6.170.22) and the `github/codeql-action` workflow pins (4.39.4 to
+  4.39.5).
+
 ## [0.0.41] - 2026-11-30
 
 In lockstep with crypto-service 0.0.41.
