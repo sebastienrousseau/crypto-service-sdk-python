@@ -668,7 +668,7 @@ wheels = [
 
 [[package]]
 name = "crypto-service-sdk-python"
-version = "0.0.41"
+version = "0.0.42"
 source = { editable = "." }
 dependencies = [
     { name = "httpx", extra = ["http2"] },
