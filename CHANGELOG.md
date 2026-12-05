@@ -22,6 +22,16 @@ behaviour are unchanged.
   6.170.22) and the `github/codeql-action` workflow pins (4.39.4 to
   4.39.5).
 
+### Security
+
+- Move the locked development dependency `filelock` from 4.2.10 to
+  4.3.0, which fixes the 30 advisories published against earlier
+  versions on 2026-12-05, and constrain it to `>=4.3.0` in
+  `[tool.uv]` so no affected version can resolve. It reaches the
+  development environment through `pip-audit`'s
+  `cachecontrol[filecache]`; the published package does not depend on
+  it.
+
 ## [0.0.41] - 2026-11-30
 
 In lockstep with crypto-service 0.0.41.

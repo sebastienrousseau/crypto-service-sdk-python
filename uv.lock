@@ -10,6 +10,7 @@ supported-markers = [
 ]
 
 [manifest]
+constraints = [{ name = "filelock", specifier = ">=4.3.0" }]
 build-constraints = [{ name = "hatchling", specifier = "==1.33.0" }]
 
 [[package]]

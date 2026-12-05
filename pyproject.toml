@@ -76,6 +76,10 @@ environments = ["python_full_version >= '3.11.5'"]
 # The build backend `uv build` uses, pinned so a release rebuilds bit for
 # bit later (docs/REPRODUCING.md); the wheel's WHEEL file names it.
 build-constraint-dependencies = ["hatchling==1.33.0"]
+# Floors for transitive packages with published advisories, so no
+# affected version can resolve: filelock < 4.3.0 (30 GHSA advisories,
+# 2026-12-05), reached through pip-audit's cachecontrol[filecache].
+constraint-dependencies = ["filelock>=4.3.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/crypto_service"]
