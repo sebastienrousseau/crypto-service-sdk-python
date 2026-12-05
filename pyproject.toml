@@ -54,6 +54,11 @@ dev = [
   "radon>=6.0.1",
   "complexipy>=4.0",
   "pip-audit>=2.9",
+  # Not used directly: a floor for pip-audit's cachecontrol[filecache],
+  # so no filelock below 4.3.0 (30 GHSA advisories, 2026-12-05) can
+  # resolve. A [tool.uv] constraint would also reach `uv pip install
+  # --require-hashes` in scripts/sbom.sh, which rejects an unpinned one.
+  "filelock>=4.3.0",
   "build>=1.3",
   "twine>=6.2",
 ]
