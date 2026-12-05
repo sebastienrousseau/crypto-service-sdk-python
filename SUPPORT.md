@@ -22,7 +22,7 @@ are not. The SDK follows the Crypto Service suite's version, so SDK
 | Version | Status | Supported |
 | :--- | :--- | :--- |
 | `0.0.42` (latest) | Current | Yes |
-| `0.0.41` | Previous | Until 0.0.42 is released |
+| `0.0.41` | Previous | No |
 | `main` | In development | Yes |
 
 ## Questions and bugs
